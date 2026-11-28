@@ -587,7 +587,7 @@ def run_f4() -> None:
 # ---------------------------------------------------------------------------
 
 def alpha4_box_del(q: int, m: int, s: int) -> Dict[Tuple[int, ...], int]:
-    """Flag Whitney numbers of M_q(m) \ D_s for any D_s subset A^4 subset AG(4,q) with |A| = q-2, s <= (q-2)^4."""
+    r"""Flag Whitney numbers of M_q(m) \ D_s for any D_s subset A^4 subset AG(4,q) with |A| = q-2, s <= (q-2)^4."""
     assert 0 <= m <= q * q + q + 1 and 0 <= s <= (q - 2) ** 4
     base = alpha4_affine(q, m)
     c2 = m * (m - 1) // 2
