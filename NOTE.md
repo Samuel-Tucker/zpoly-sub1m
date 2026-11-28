@@ -47,3 +47,22 @@ Expanding in the seven flag numbers $(n, L, P, a, b, c, d)$ of $M_1$ and $(n', L
 2. **Robust full-packing and deepest-$q{=}25$ companions:** $m = 537$ at $q = 25$ ($|E| = 782{,}324$) gives ratio $0.99669628$; full Denniston packing at $q = 27$ ($|E| = 1{,}064{,}396$, $m = 757$) needs no sub-packing choice and gives ratio $0.91410865$; mixed full packing $T_7(M^{\mathrm{pk}}_{25} \oplus M^{\mathrm{pk}}_{27})$ ($|E| = 923{,}474$) gives ratio $0.97560783$.
 3. **Infinite family for all prime powers $q \ge 27$:** Substituting $m = q^2 + q + 1$ and $q = 27 + k$ into $1296(z_1 z_3 - z_2^2)$ yields a degree-34 polynomial in $k$ with all 35 integer coefficients strictly positive (verified in `verify_zpoly.py`).
 4. **Independent verification:** `verify_zpoly.py` independently verifies (i) the $U_{7,8}$ regression $(28, 196, 490)$ and the truncating-`Nat` bug (`840`), (ii) Mingfei Guo's $G_{4,27}$ baseline, (iii) BCEL's $M_{97}$ lattice zeta-polynomial values at $t = 2, 3, 4$, (iv) brute-force hyperplane axioms and all seven flag numbers of $M_2(m)$ for $m = 0, \dots, 7$, (v) direct Elias–Proudfoot–Wakefield Kazhdan–Lusztig recursion on non-uniform asymmetric rank-7 matroids $T_7(M_2(1) \oplus B_4)$, $T_7(B_4 \oplus M_2(1))$, and $T_7(M_2(1) \oplus (U_{2,3} \oplus U_{2,4}))$, and (vi) exhaustive minimality scanning over $q \in \{23, 25, 27\}$.
+
+## 4. The Box-Deletion Theorem ($|E| = 780{,}150$ and $|E| = 26{,}440$)
+
+Let $q \ge 4$ be a prime power, pick any subset $A \subset \mathbb{F}_q$ of cardinality $|A| = q - 2$, and choose any subset $D_s \subseteq A^4 \subset \mathrm{AG}(4, q)$ of size $0 \le s \le (q-2)^4$. Consider the deletion matroid $M_q(\mathcal{S}_1, \dots, \mathcal{S}_m) \setminus D_s$ on $q^4 + m - s$ elements:
+
+1. **Every affine line survives with $\ge 2$ points:** Any affine line $L(p, v) = \{p + t v : t \in \mathbb{F}_q\}$ has a nonzero direction $v = (v_1, v_2, v_3, v_4) \neq 0$. Choose an index $i$ with $v_i \neq 0$; as $t$ varies over $\mathbb{F}_q$, the $i$-th coordinate $p_i + t v_i$ takes every value in $\mathbb{F}_q$ exactly once, so it hits $\mathbb{F}_q \setminus A$ in exactly $2$ values of $t$. Thus $|L \setminus A^4| \ge 2$, and therefore $|L \setminus D_s| \ge 2$ for every affine line $L$.
+2. **Every affine plane survives with full rank $3$ ($\ge 2q > 4$ points):** Any affine 2-plane $P$ contains $q$ parallel translates of an affine line $L$, each retaining at least $2$ points outside $A^4$, so $|P \setminus D_s| \ge 2q \ge 8 > 4$ and those points cannot be collinear (since every line has at most $q < 2q$ points).
+3. **Exact linear flag shift:** Because no affine line collapses to rank $\le 1$ and no affine plane collapses to rank $\le 2$, the only flats lost by deleting $D_s$ are the $s$ deleted singletons, the $s m$ auxiliary pairs $\{x, p_i\}$ ($x \in D_s$), and the $s \binom{m}{2}$ auxiliary triples $\{x, p_i, p_j\}$ ($x \in D_s$). By linearity of expectation over the $s$ deleted points in $\mathrm{AG}(4, q)$ (each lying on $(q+1)(q^2+1)$ affine lines and $(q^2+1)(q^2+q+1)$ affine planes, and on $m(q^2+1)$ spread-absorbed planes), all seven flag Whitney numbers shift linearly in $s$:
+   $$\begin{aligned}
+   W_1(s) &= W_1(0) - s, \\
+   W_2(s) &= W_2(0) - s m, \\
+   W_3(s) &= W_3(0) - s \binom{m}{2}, \\
+   \alpha_{1,2}(s) &= \alpha_{1,2}(0) - s\big((q+1)(q^2+1) + 2m\big), \\
+   \alpha_{1,3}(s) &= \alpha_{1,3}(0) - s\big((q^2+1)(q^2+q+1) + 3\binom{m}{2}\big), \\
+   \alpha_{2,3}(s) &= \alpha_{2,3}(0) - s\big(m(q^2+1) + 3\binom{m}{2}\big), \\
+   \alpha_{1,2,3}(s) &= \alpha_{1,2,3}(0) - s\big((q+1)(q^2+1)(q^2+q+1) + 2m(q^2+1) + 6\binom{m}{2}\big).
+   \end{aligned}$$
+
+Stage F5 of `verify_zpoly.py` brute-forces $M_4(1) \setminus \{0,1\}^4$ at the maximal box size $s = 16 = (4-2)^4$ across all $5{,}440$ lines and $5{,}712$ planes, confirming zero flat collapses and bit-exact agreement on all seven flag numbers $(241, 5680, 5712, 20880, 85952, 118320, 436560)$, and `KLNonRealAndLC.lean` certifies the resulting counterexamples at $|E| = 780{,}150$ ($T_7((M_{25}(537) \setminus D_{1087})^2)$, non-log-concave $Z_M(t)$), $|E| = 26{,}440$ ($T_7((M_{11}(133) \setminus D_{1554})^2)$, non-real-rooted $Z_M(t)$), and $|E| = 664{,}034$ ($T_7(M_{23}(472) \oplus (M_{25}(562) \setminus D_{7466}))$, non-log-concave $P_M(t)$) with zero axioms.
